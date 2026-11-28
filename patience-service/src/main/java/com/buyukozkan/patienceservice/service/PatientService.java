@@ -1,5 +1,6 @@
 package com.buyukozkan.patienceservice.service;
 
+import com.buyukozkan.patienceservice.dto.PatientRequestDTO;
 import com.buyukozkan.patienceservice.dto.PatientResponseDTO;
 import com.buyukozkan.patienceservice.mapper.PatientMapper;
 import com.buyukozkan.patienceservice.model.Patient;
@@ -23,5 +24,11 @@ public class PatientService {
                 patients.stream().map(PatientMapper::toDTO).toList();
 
         return patientResponseDTOs;
+    }
+
+    public PatientResponseDTO createPatient(PatientRequestDTO patientRequestDTO) {
+        Patient newPatient = patientRepository.save(PatientMapper.toModel(patientRequestDTO));
+
+        return PatientMapper.toDTO(newPatient);
     }
 }
